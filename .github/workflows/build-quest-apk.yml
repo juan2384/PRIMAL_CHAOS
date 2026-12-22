@@ -26,7 +26,7 @@ jobs:
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
         with:
-          unityVersion: 6000.3.31f1
+          unityVersion: 6000.7.1f1
           targetPlatform: Android
           buildMethod: PrimalChaosBuildCI.BuildAndroid
           buildName: PRIMAL_CHAOS
