@@ -1,0 +1,42 @@
+name: Build PRIMAL CHAOS Quest APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "Assets/**"
+      - "Packages/**"
+      - "ProjectSettings/**"
+      - ".github/workflows/build-quest-apk.yml"
+
+jobs:
+  build-android:
+    name: Build Android ARM64 APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Build with Unity
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        with:
+          unityVersion: 6000.3.31f1
+          targetPlatform: Android
+          buildMethod: PrimalChaosBuildCI.BuildAndroid
+          buildName: PRIMAL_CHAOS
+          buildsPath: Build
+          allowDirtyBuild: true
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PRIMAL_CHAOS-Quest-APK
+          path: Build/Android/PRIMAL_CHAOS.apk
+          if-no-files-found: error
+          retention-days: 14
