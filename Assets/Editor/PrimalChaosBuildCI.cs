@@ -12,7 +12,7 @@ public static class PrimalChaosBuildCI
 
         var options = new BuildPlayerOptions
         {
-            scenes = EditorBuildSettings.scenes,
+            scenes = Array.ConvertAll(EditorBuildSettings.scenes, scene => scene.path),
             locationPathName = "Build/Android/PRIMAL_CHAOS.apk",
             target = BuildTarget.Android,
             options = BuildOptions.None
