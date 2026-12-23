@@ -35,6 +35,12 @@ public class AvatarApariencia : MonoBehaviour
     void Awake()
     {
         if (!malla) malla = GetComponentInChildren<SkinnedMeshRenderer>();
+        if (!malla)
+        {
+            Debug.LogError("AvatarApariencia: no se encontró un SkinnedMeshRenderer.", this);
+            enabled = false;
+            return;
+        }
         original = malla.sharedMaterial;
     }
 
