@@ -19,6 +19,12 @@ public class VozGorila : MonoBehaviour
     void Start()
     {
         if (!malla) malla = GetComponent<SkinnedMeshRenderer>();
+        if (!malla || !malla.sharedMesh)
+        {
+            Debug.LogError("VozGorila: no se encontró la malla o su sharedMesh.", this);
+            enabled = false;
+            return;
+        }
         boca = malla.sharedMesh.GetBlendShapeIndex("BocaAbierta");
         ojos = malla.sharedMesh.GetBlendShapeIndex("OjosSaltones");
 #if UNITY_ANDROID && !UNITY_EDITOR
