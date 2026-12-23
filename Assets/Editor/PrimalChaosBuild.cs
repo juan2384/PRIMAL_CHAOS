@@ -59,9 +59,19 @@ public static class PrimalChaosBuild
         const BuildTargetGroup android = BuildTargetGroup.Android;
         if (!EditorBuildSettings.TryGetConfigObject(XRGeneralSettings.k_SettingsKey, out XRGeneralSettingsPerBuildTarget ajustes))
         {
-            if (!AssetDatabase.IsValidFolder("Assets/XR")) AssetDatabase.CreateFolder("Assets", "XR");
-            ajustes = ScriptableObject.CreateInstance<XRGeneralSettingsPerBuildTarget>();
-            AssetDatabase.CreateAsset(ajustes, "Assets/XR/XRGeneralSettings.asset");
+            // Reuse the existing asset if it is present but not registered in EditorBuildSettings.
+            // Creating another asset at the same path would make PreExport fail.
+            const string xrSettingsPath = "Assets/XR/XRGeneralSettings.asset";
+            ajustes = AssetDatabase.LoadAssetAtPath<XRGeneralSettingsPerBuildTarget>(xrSettingsPath);
+
+            if (!ajustes)
+            {
+                if (!AssetDatabase.IsValidFolder("Assets/XR"))
+                    AssetDatabase.CreateFolder("Assets", "XR");
+
+                ajustes = ScriptableObject.CreateInstance<XRGeneralSettingsPerBuildTarget>();
+                AssetDatabase.CreateAsset(ajustes, xrSettingsPath);
+            }
             EditorBuildSettings.AddConfigObject(XRGeneralSettings.k_SettingsKey, ajustes, true);
         }
         if (!ajustes.HasManagerSettingsForBuildTarget(android))
